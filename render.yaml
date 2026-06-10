@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: pytrack-telegram-bot
+    runtime: node
+    plan: free
+    region: oregon
+    branch: main
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE
+        sync: false
+      - key: SITE_URL
+        value: https://www.pytrack.com.br
+      - key: ADMIN_EMAILS
+        value: contato@estevamsouza.com.br,estevamsouzalaureth@gmail.com
